@@ -29,3 +29,6 @@ A standalone HTML/CSS/JS leaderboard for the **Sarvam AI Year-End Hackathon (Dec
 
 ## Submitting a Missing Project Link
 Click the floating **Add Project Link** button on the site to email `adsairaj10@gmail.com` with your name, rank/team, and hosted project URL.
+
+## Disclaimer
+All names and logos displayed in this project belong to their respective owners and are not owned by me.
