@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SarHack Leaderboard — Sarvam Year-End Hackathon</title>
+  <meta name="description" content="SarHack Leaderboard: Complete ranked directory of the Sarvam AI Year-End Hackathon with verified hosted project links discovered from X.com, the official Hackathon Wall, GitHub, and Dev.to.">
+  <meta name="theme-color" content="#1B1C4B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B1C4B'/%3E%3Crect x='6' y='6' width='20' height='20' rx='3' fill='%23E96C2F'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='700' font-size='16' fill='%23131313'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Official Sarvam-styled sticky topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Sarvam Year-End Hackathon Leaderboard home">
+        <span id="wmSlot" class="wm-slot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary">
+        <a href="#leaderboardSection" class="on">Leaderboard</a>
+        <a href="https://www.sarvam.ai/year-end-hackathon#leaderboard" target="_blank" rel="noopener">Official Board ↗</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="themeBtn" class="theme-btn" aria-label="Switch color theme" title="Toggle Light / Dark theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Gradient Hero mirroring sarvam.ai/year-end-hackathon -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow px">Sarvam Year-End Hackathon · Dec 25–30, 2026</p>
+          <h1>SarHack<br>Leaderboard</h1>
+          <p class="hero-desc">
+            Every ranked builder from the official Sarvam AI leaderboard, enriched with verified hosted project links discovered across <strong>X.com</strong>, the <strong>Official Hackathon Wall</strong>, <strong>GitHub</strong>, and <strong>Dev.to</strong>.
+          </p>
+          <div class="hero-cta">
+            <a href="#leaderboardSection" class="btn pri">Explore Leaderboard</a>
+            <button type="button" id="heroLiveBtn" class="btn ghost">View Live Hosted Apps</button>
+            <a href="https://www.sarvam.ai/year-end-hackathon#leaderboard" target="_blank" rel="noopener" class="btn ghost">Official Source ↗</a>
+          </div>
+          <p class="hero-meta" id="updatedMeta">Loading snapshot…</p>
+        </div>
+
+        <div class="stats-grid" aria-label="Leaderboard summary statistics">
+          <div class="stat-card">
+            <span class="stat-num px" id="statRanked">—</span>
+            <span class="stat-lbl">Ranked Builders</span>
+            <span class="stat-sub" id="statRegistered">of — registered</span>
+          </div>
+          <div class="stat-card stat-accent">
+            <span class="stat-num px" id="statLive">—</span>
+            <span class="stat-lbl">Hosted Project Links</span>
+            <span class="stat-sub">Verified live apps</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num px" id="statRepos">—</span>
+            <span class="stat-lbl">GitHub Repos</span>
+            <span class="stat-sub">Public source links</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num px" id="statX">—</span>
+            <span class="stat-lbl">X.com Links</span>
+            <span class="stat-sub">Posts &amp; builder handles</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Sarvam pixel-art road accent -->
+      <div class="road" aria-hidden="true">
+        <span class="road-dot" style="left:12%"></span>
+        <span class="road-dot" style="left:34%"></span>
+        <span class="road-dot" style="left:58%"></span>
+        <span class="road-dot" style="left:82%"></span>
+      </div>
+    </section>
+
+    <!-- Main Leaderboard Band -->
+    <section class="band" id="leaderboardBand">
+      <div class="wrap">
+        <!-- Toolbar / Controls -->
+        <div id="leaderboardSection" class="lb-header">
+          <div>
+            <div class="title-row">
+              <h2>Project Directory</h2>
+              <span class="live px"><i aria-hidden="true"></i><span id="shownCount">0</span> shown</span>
+            </div>
+            <p class="lede compact">Rank, Name, Team Name (or Solo), hosted Project link, and official Project Score.</p>
+          </div>
+          <div class="lb-header-actions"></div>
+        </div>
+
+        <div class="controls">
+          <div class="search-wrap">
+            <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="searchInput" placeholder="Search" aria-label="Search">
+            <button type="button" id="clearSearchBtn" class="clear-btn" hidden aria-label="Clear search">×</button>
+          </div>
+
+          <div class="per-page-wrap">
+            <label for="perPage">Rows</label>
+            <select id="perPage">
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Exact 5-column Leaderboard Table -->
+        <div class="card scroll">
+          <table class="lb" id="lbTable">
+            <thead>
+              <tr>
+                <th class="col-rank"><button type="button" class="sort-btn active asc" data-sort="rank">Rank <span class="sarr">↑</span></button></th>
+                <th class="col-name"><button type="button" class="sort-btn" data-sort="name">Name <span class="sarr">↕</span></button></th>
+                <th class="col-team"><button type="button" class="sort-btn" data-sort="team">Team Name <span class="sarr">↕</span></button></th>
+                <th class="col-link"><button type="button" class="sort-btn" data-sort="link">Project link <span class="sarr">↕</span></button></th>
+                <th class="col-score"><button type="button" class="sort-btn" data-sort="score">Project Score <span class="sarr">↕</span></button></th>
+              </tr>
+            </thead>
+            <tbody id="lbBody">
+              <tr><td colspan="5" class="empty">Loading SarHack Leaderboard…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Official Sarvam-styled Pager -->
+        <nav class="pager" id="pager" aria-label="Leaderboard pages" hidden></nav>
+
+        <!-- Score bar legend -->
+        <div class="legend">
+          <span>Score bar:</span>
+          <span><i style="background:var(--or)"></i>Progress</span>
+          <span><i style="background:var(--ind2)"></i>Sarvam products</span>
+          <span><i style="background:var(--ok)"></i>Build streak</span>
+          <span><i style="background:var(--xp)"></i>Langs / Live / Demo / README</span>
+          <span><i style="background:var(--vi)"></i>Project quality</span>
+          <span><i style="background:var(--am)"></i>Posts</span>
+          <span><i style="background:var(--no)"></i>Feedback</span>
+        </div>
+
+        <!-- Coverage & Sourcing note -->
+        <div class="coverage-box">
+          <h3>About the Hosted Project Links</h3>
+          <p>
+            Rank, Name, Team Name, and Project Score come straight from the official <a href="https://www.sarvam.ai/year-end-hackathon#leaderboard" target="_blank" rel="noopener">Sarvam Year-End Hackathon API</a>.
+            Because X.com restricts automated search indexing across live posts, hosted links were rigorously cross-referenced from:
+            <strong>X.com posts on the official Hackathon Wall</strong> (resolved <code>t.co</code> URLs),
+            <strong>public GitHub repositories &amp; READMEs</strong> matching registered builders,
+            <strong>Dev.to <code>#sarvamyearendhackathon</code> build logs</strong>, and
+            <strong>verified community links</strong> (such as Sairaj Adhav’s <code>vakta.what2build.space</code>).
+          </p>
+          <p>
+            Missing a hosted project link? Click the floating <strong>Add Project Link</strong> button to email <code>adsairaj10@gmail.com</code> with your name, rank, and hosted URL.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong class="px">SarHack Leaderboard</strong>
+        <p>Community-built directory following the design &amp; palette of <a href="https://www.sarvam.ai/year-end-hackathon#leaderboard" target="_blank" rel="noopener">sarvam.ai/year-end-hackathon</a>.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.sarvam.ai/year-end-hackathon#leaderboard" target="_blank" rel="noopener">Official Leaderboard</a>
+        <a href="https://x.com/hashtag/SarvamYearEndHackathon" target="_blank" rel="noopener">#SarvamYearEndHackathon on X</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Score Breakdown Dialog (mirrors official Sarvam modal) -->
+  <dialog id="scoreDlg" class="scd" aria-labelledby="scoreDlgTitle">
+    <div class="sch">
+      <h3 id="scoreDlgTitle">Score Breakdown</h3>
+      <button type="button" class="scx" id="scoreDlgClose" aria-label="Close">×</button>
+    </div>
+    <div id="scoreDlgBody"></div>
+  </dialog>
+
+  <!-- Floating Submit Project Link Button -->
+  <a
+    class="fab-email"
+    href="mailto:adsairaj10@gmail.com?subject=SarHack%20Leaderboard%20-%20Project%20Link&body=Hi%20Sairaj%2C%0A%0AName%3A%20%0ARank%20%2F%20Team%3A%20%0AHosted%20Project%20Link%3A%20"
+    title="Email adsairaj10@gmail.com to submit your project link"
+    aria-label="Email adsairaj10@gmail.com to submit your project link"
+  >
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+    <span>Add Project Link</span>
+  </a>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
