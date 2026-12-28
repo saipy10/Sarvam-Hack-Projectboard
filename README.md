@@ -1,4 +1,4 @@
-# Sarvam Hack Leaderboard
+# Sarvam Hack Project Board
 
 A standalone HTML/CSS/JS leaderboard for the **Sarvam AI Year-End Hackathon (Dec 25–30, 2026)**, styled after the official hackathon page and enriched with verified hosted project links.
 
